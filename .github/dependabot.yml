@@ -1,0 +1,48 @@
+# .github/dependabot.yml: Dependabot *version* updates.
+#
+# Dependabot has two features that are easy to mix up:
+#   - Security updates (switched on in Settings): a PR only when something
+#     you depend on has a known vulnerability.
+#   - Version updates (this file): regular PRs that keep dependencies
+#     current, so you're never forced into a big, risky jump during an
+#     incident.
+#
+# Some folders below don't exist yet. Until they do, Dependabot has nothing
+# to update there and may say so in its logs. That's expected.
+version: 2
+
+updates:
+  # Python services, managed by uv (reads pyproject.toml and uv.lock).
+  - package-ecosystem: "uv"
+    # `directories` (plural) accepts wildcards, so every service folder is
+    # covered, including ones you add later.
+    directories:
+      - "/services/*"
+    schedule:
+      interval: "weekly"
+    # Wait 7 days before proposing a version that was just published.
+    # Malicious releases (like the Shai-Hulud npm worm in 2025) are usually
+    # caught and pulled within days, so a short wait keeps them out of your
+    # PRs. This only delays version updates; security updates still arrive
+    # straight away.
+    cooldown:
+      default-days: 7
+
+  # The frontend and the gateway. The "npm" ecosystem also handles pnpm.
+  - package-ecosystem: "npm"
+    directories:
+      - "/apps/*"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+
+  # The actions your workflows use, such as actions/checkout. For this
+  # ecosystem the directory is always "/": Dependabot finds
+  # .github/workflows by itself. It also updates actions pinned to a SHA.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
