@@ -1,0 +1,12 @@
+# .github/ISSUE_TEMPLATE/config.yml: settings for the "New issue" page.
+
+# Turn off blank issues, so every issue starts from a form with acceptance
+# criteria and a security-impact answer.
+blank_issues_enabled: false
+
+# Extra links shown next to the forms. This one sends vulnerability reports
+# to the private channel instead of a public issue.
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/JMasSec/warden/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue.

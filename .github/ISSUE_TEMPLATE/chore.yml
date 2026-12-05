@@ -1,0 +1,41 @@
+# .github/ISSUE_TEMPLATE/chore.yml: the form for maintenance work.
+# Same structure as feature.yml; these comments only cover what's different.
+#
+# The "chore" label doesn't exist in a new repo. Create it once with:
+#   gh label create chore --color ededed --description "Maintenance, no behaviour change"
+
+name: Chore
+description: Maintenance with no change in behaviour, such as dependencies, CI, tooling or docs.
+title: "chore: "
+labels: ["chore"]
+
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ] Replace with a statement you can test
+    validations:
+      required: true
+
+  # Chores feel harmless, but CI workflows run with repository tokens and
+  # dependency changes are supply chain, so the question still applies.
+  - type: dropdown
+    id: security-impact
+    attributes:
+      label: Security impact
+      description: Does this touch CI workflows, permissions, secrets or dependencies?
+      options:
+        - "No"
+        - "Yes"
+        - "Not sure yet"
+    validations:
+      required: true

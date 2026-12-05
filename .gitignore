@@ -1,0 +1,77 @@
+# .gitignore: files Git should never track.
+#
+# Built from GitHub's Python.gitignore and Node.gitignore templates
+# (github.com/github/gitignore), trimmed to what Warden's stack actually
+# produces: uv, pytest, ruff and mypy on the Python side, pnpm, Vite and
+# Vitest on the frontend. When a new tool leaves junk files, add them here.
+#
+# Rules of the format:
+#   - A comment must be on its own line. Text after a pattern on the same
+#     line becomes part of the pattern and silently breaks it.
+#   - A trailing slash (name/) matches folders only.
+#   - A pattern with no slash at the start matches at any depth.
+#   - A leading ! brings back something an earlier line ignored.
+
+# ------------------------------------------------------------------
+# Secrets
+# ------------------------------------------------------------------
+# Real credentials live in .env files and must never reach GitHub.
+# .env.* also catches .env.local, .env.production and similar.
+.env
+.env.*
+# The example file is safe to commit and useful: it lists which variables
+# exist, with fake values, so you know what to set.
+!.env.example
+
+# ------------------------------------------------------------------
+# Python
+# ------------------------------------------------------------------
+# Bytecode Python writes next to your code every time it runs.
+__pycache__/
+*.py[cod]
+# The virtual environment uv creates. Rebuild it any time with `uv sync`.
+.venv/
+# Caches from pytest, mypy and ruff. Safe to delete; they come back.
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Coverage data and HTML reports from pytest-cov.
+.coverage
+.coverage.*
+htmlcov/
+# Packaging output, if a service is ever built as a package.
+build/
+*.egg-info/
+
+# ------------------------------------------------------------------
+# Node and the frontend
+# ------------------------------------------------------------------
+# Installed packages. Rebuild with `pnpm install`; never commit them.
+node_modules/
+# Build output (Vite, and Python packaging) and TypeScript's build cache.
+dist/
+*.tsbuildinfo
+# Coverage reports from Vitest.
+coverage/
+# Logs package managers write when an install fails.
+npm-debug.log*
+pnpm-debug.log*
+
+# Deliberately NOT ignored: uv.lock and pnpm-lock.yaml. Lockfiles pin the
+# exact version of every dependency, which is a supply-chain control
+# (OWASP A03). Commit them, and review changes to them in PRs.
+
+# ------------------------------------------------------------------
+# Editors and operating systems
+# ------------------------------------------------------------------
+# Ignore personal VS Code state, but keep the shared settings file that
+# turns AI features off. It has to be .vscode/* (not .vscode/) for the
+# ! line to work: Git can't bring back a file inside an ignored folder.
+.vscode/*
+!.vscode/settings.json
+# JetBrains IDEs and Vim swap files.
+.idea/
+*.swp
+# Folder metadata from macOS and Windows.
+.DS_Store
+Thumbs.db

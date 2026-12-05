@@ -1,0 +1,65 @@
+# .github/ISSUE_TEMPLATE/feature.yml: the form GitHub shows for a new feature.
+#
+# This is an issue *form*, not a Markdown template. GitHub turns each item
+# under `body` into a real form field, and a field with `required: true`
+# must be filled in before the issue can be created.
+# Reference: GitHub docs, "Syntax for issue forms".
+
+# Shown on the "New issue" page where you pick a form.
+name: Feature
+description: Something new Warden should do.
+# Pre-fills the title. The prefix matches your commit-message types.
+title: "feat: "
+# Added to every issue made from this form. "enhancement" is one of the
+# labels GitHub creates in every new repo.
+labels: ["enhancement"]
+
+body:
+  # A markdown block only shows text on the form; it collects nothing.
+  - type: markdown
+    attributes:
+      value: |
+        One feature per issue. If it will take more than a few days, split it.
+
+  - type: textarea
+    # `id` names the field in the API. Keep it stable once issues use it.
+    id: goal
+    attributes:
+      label: What and why
+      description: What should Warden do, and what problem does that solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Statements you can test. The issue is done when every one is true.
+      # `value` pre-fills the box, so you start from a checklist.
+      value: |
+        - [ ] Replace with a statement you can test
+        - [ ] Add one line per criterion
+    validations:
+      required: true
+
+  # The security-impact field makes you think about the attack surface
+  # before writing code, when changing the design is still cheap.
+  - type: dropdown
+    id: security-impact
+    attributes:
+      label: Security impact
+      description: Does this change who can reach Warden, what it trusts, or what data it handles?
+      # "No" and "Yes" are quoted on purpose: unquoted, some YAML parsers
+      # read them as the booleans false and true.
+      options:
+        - "No"
+        - "Yes"
+        - "Not sure yet"
+    validations:
+      required: true
+
+  - type: textarea
+    id: security-notes
+    attributes:
+      label: Security notes
+      description: If Yes or Not sure, list the new inputs or trust boundaries, the data touched, any authorization change, and the threat model to update. Then add the security-impact label.

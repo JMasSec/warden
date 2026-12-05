@@ -1,0 +1,58 @@
+# .github/ISSUE_TEMPLATE/bug.yml: the form for a bug report.
+# Same structure as feature.yml; these comments only cover what's different.
+
+name: Bug
+description: Warden does something wrong.
+title: "fix: "
+labels: ["bug"]
+
+body:
+  # Goes first on purpose. Issues are public, so a vulnerability described
+  # here is visible to attackers before it's fixed.
+  - type: markdown
+    attributes:
+      value: |
+        **Is this a security vulnerability? Don't file it here.** Issues are public.
+        Use the Security tab → Report a vulnerability instead (see SECURITY.md).
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+
+  # A bug you can't reproduce can't be proven fixed.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1. Replace with the first step
+        2. Add one line per step
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      # The first item is pre-filled because every bug fix needs it: a test
+      # that fails before the fix stops the bug from quietly coming back.
+      value: |
+        - [ ] A test reproduces the bug and passes after the fix
+        - [ ] Add any other criteria
+    validations:
+      required: true
+
+  - type: dropdown
+    id: security-impact
+    attributes:
+      label: Security impact
+      description: Could this bug be used to reach data or actions someone shouldn't have?
+      options:
+        - "No"
+        - "Yes"
+        - "Not sure yet"
+    validations:
+      required: true

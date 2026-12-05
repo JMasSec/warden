@@ -1,0 +1,45 @@
+# .github/CODEOWNERS: who must review changes to which files.
+#
+# Format: a path pattern, then one or more owners (@username or @org/team).
+# When several lines match a file, the LAST matching line wins, so the
+# catch-all goes first and specific paths come after it.
+#
+# Today you own everything, so every line below names the same owner as
+# the catch-all. Listing the sensitive paths anyway does two things: it
+# documents which parts of Warden are security-critical, and it's where a
+# second reviewer gets added later, for example on auth/ or deploy/.
+#
+# Solo-repo warning: don't turn on "Require review from Code Owners" in
+# your ruleset yet. GitHub won't let you approve your own pull request, so
+# that rule would block every merge.
+
+# Everything, by default.
+*                                   @JMasSec
+
+# Authentication and sessions. No leading slash, so this matches an auth/
+# folder anywhere: the gateway and core-api will each have one.
+auth/                               @JMasSec
+
+# Deployment: Kubernetes manifests, Kyverno policies, cluster config.
+/deploy/                            @JMasSec
+
+# CI workflows run with repository tokens and secrets. A malicious change
+# here can leak them; that is how the tj-actions attack (March 2025) worked.
+/.github/workflows/                 @JMasSec
+
+# The files that control review, dependencies and vulnerability reporting.
+# Changing them changes the process itself.
+/.github/CODEOWNERS                 @JMasSec
+/.github/dependabot.yml             @JMasSec
+/SECURITY.md                        @JMasSec
+
+# Threat models are reviewed like code.
+/docs/threat-models/                @JMasSec
+
+# AI config files. They should never exist here, and a CI check fails if
+# one appears. Listing them states the policy where review is defined.
+CLAUDE.md                           @JMasSec
+AGENTS.md                           @JMasSec
+.mcp.json                           @JMasSec
+.cursor/                            @JMasSec
+/.github/copilot-instructions.md    @JMasSec
